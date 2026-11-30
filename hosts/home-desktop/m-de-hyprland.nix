@@ -23,6 +23,7 @@
     enable = true;
     extraPortals = with pkgs; [
       xdg-desktop-portal-gtk
+      kdePackages.kwallet
     ];
     config.hyprland."org.freedesktop.impl.portal.Secret" = "kwallet";
   };
