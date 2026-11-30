@@ -47,4 +47,7 @@
 
   services.blueman-applet.enable = true;
 
+  # GUI password prompt for polkit (udisks mounts, gparted, ...)
+  services.hyprpolkitagent.enable = true;
+
 }
