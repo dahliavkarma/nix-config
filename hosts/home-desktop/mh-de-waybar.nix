@@ -9,7 +9,7 @@
   reload_style_on_change = true;
   "custom/slash".format = "/";
   memory = {
-    format = "  {}%";
+    format = " {}%";
     on-click = "${pkgs.kitty}/bin/kitty --class system_monitor --hold sh -c btop";
   };
   cpu = {
