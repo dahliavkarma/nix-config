@@ -31,9 +31,6 @@
         package = pkgs.noto-fonts-cjk-serif;
       };
     };
-    targets = {
-      gnome-text-editor.enable = false;
-    };
   };
 
   # additional fonts
