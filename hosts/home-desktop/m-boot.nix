@@ -29,6 +29,13 @@
     ];
   };
 
+  fileSystems."/data" = {
+    device = "/dev/disk/by-label/data";
+    fsType = "ext4";
+    options = [ "nofail" ];
+  };
+  services.smartd.enable = true;
+
   swapDevices = [
     { device = "/dev/disk/by-uuid/02403e27-122d-46e0-b507-eca920abec5e"; }
   ];
