@@ -9,7 +9,6 @@
   imports = [
     inputs.nvf.homeModules.default
     inputs.zen-browser.homeModules.beta
-    inputs.plasma-manager.homeModules.plasma-manager
     ./mh-shell.nix
     ./mh-vim.nix
   ];
