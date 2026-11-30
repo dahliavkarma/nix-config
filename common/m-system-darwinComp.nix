@@ -1,5 +1,4 @@
 {
-  inputs,
   pkgs,
   stateVersion,
   system,
@@ -13,6 +12,7 @@
     nixd
     nixfmt
     p7zip
+    parallel
     ripgrep-all
     tldr
     unzip
