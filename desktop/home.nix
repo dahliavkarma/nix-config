@@ -14,12 +14,12 @@
     ffmpeg
     gimp
     google-chrome
-    krita
     motrix
     mpv
     musescore
     nextcloud-client
     obsidian
+    pinta
     # siyuan
     tor-browser
     vscodium # remember to install Nix IDE and Catppuccin Icons
