@@ -6,7 +6,7 @@
 let
   # login screen in the stylix palette, font and wallpaper
   c = config.lib.stylix.colors.withHashtag;
-  sddmTheme = pkgs.sddm-astronaut.override {
+  sddmTheme = (pkgs.sddm-astronaut.override {
     themeConfig = {
       Background = "${config.stylix.image}";
       Font = config.stylix.fonts.sansSerif.name;
@@ -33,6 +33,7 @@ let
       WarningColor = c.base08;
       LoginButtonTextColor = c.base00;
       LoginButtonBackgroundColor = c.base0D;
+      LoginButtonFocusBorderColor = c.base05; # not upstream: used by the patch below
       SystemButtonsIconsColor = c.base05;
       SessionButtonTextColor = c.base05;
       VirtualKeyboardButtonTextColor = c.base05;
@@ -50,7 +51,19 @@ let
 
       AllowEmptyPassword = "true"; # YubiKey login: click "Login" with an empty password, then touch (pam_u2f)
     };
-  };
+  }).overrideAttrs (old: {
+    # upstream only lightens the button by 20% on focus/hover, which is invisible on a light colour:
+    # draw an outline instead
+    postInstall = (old.postInstall or "") + ''
+      input=$out/share/sddm/themes/sddm-astronaut-theme/Components/Input.qml
+      chmod u+w "$(dirname "$input")" "$input"
+      substituteInPlace "$input" --replace-fail \
+        'id: buttonBackground' \
+        'id: buttonBackground
+                border.width: loginButton.activeFocus || loginButton.hovered ? Math.max(2, root.font.pointSize / 4) : 0
+                border.color: config.LoginButtonFocusBorderColor'
+    '';
+  });
 in
 {
 
@@ -62,6 +75,10 @@ in
       wayland.enable = true;
       theme = "sddm-astronaut-theme";
       extraPackages = [ sddmTheme ]; # puts the theme's Qt modules (svg, multimedia, virtual keyboard) on the greeter's path
+      settings.Theme = {
+        CursorTheme = config.stylix.cursor.name;
+        CursorSize = config.stylix.cursor.size * 2; # the greeter runs unscaled; Hyprland uses scale 2
+      };
     };
     defaultSession = "hyprland-uwsm";
   };
@@ -72,6 +89,7 @@ in
 
   environment.systemPackages = with pkgs; [
     sddmTheme # sddm looks up themes in the system profile
+    config.stylix.cursor.package # cursor theme for the greeter, which only sees system icons
 
     kdePackages.kwallet # ksecretd, Secret Service and portal
     kdePackages.kwallet-pam # pam_kwallet_init autostart
