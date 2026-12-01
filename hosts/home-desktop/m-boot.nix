@@ -34,6 +34,14 @@
     fsType = "ext4";
     options = [ "nofail" ];
   };
+
+  fileSystems."/games" = {
+    device = "/dev/disk/by-label/games";
+    fsType = "ext4";
+    options = [ "noatime" "nofail" ];
+  };
+
+  services.fstrim.enable = true;
   services.smartd.enable = true;
 
   swapDevices = [
