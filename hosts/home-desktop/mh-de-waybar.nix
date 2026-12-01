@@ -21,6 +21,9 @@
     min-length = 6;
   };
   temperature = {
+    # CPU (k10temp Tctl); default thermal_zone0 is the WiFi card
+    hwmon-path-abs = "/sys/devices/pci0000:00/0000:00:18.3/hwmon";
+    input-filename = "temp1_input";
     critical-threshold = 80;
     format = "{icon} {temperatureC}°C";
     format-icons = ["" "" "" "" ""];
