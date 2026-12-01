@@ -59,6 +59,7 @@
         };
         device.only = [
           "Lofree"
+          "Flow84"
         ];
       }
       {
