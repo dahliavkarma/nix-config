@@ -56,7 +56,7 @@
     menu-file = ./r-de-power.xml;
     menu-actions = {
       "logout" = "uwsm stop";
-      "shutdown" = "shutdown";
+      "shutdown" = "poweroff";
       "reboot" = "reboot";
       "suspend" = "systemctl suspend";
       # "hibernate" = "systemctl hibernate";
