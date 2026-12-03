@@ -12,7 +12,19 @@
   ];
   boot.initrd.kernelModules = [ "dm-snapshot" ];
   boot.kernelModules = [ "kvm-amd" ];
-  boot.kernelParams = [ "amdgpu.sg_display=0" ]; # may or may not solve screen flickering
+  boot.kernelParams = [
+    "amdgpu.sg_display=0" # may or may not solve screen flickering
+    # idle hard freezes since 2026-05, some ending in amdgpu SMU hangs ("Failed to disable gfxoff!"):
+    # default mask 0xfff7bfff minus PP_GFXOFF_MASK (0x8000) keeps the GPU out of GFXOFF
+    "amdgpu.ppfeaturemask=0xfff73fff"
+    "panic=10" # reboot 10 s after a panic instead of hanging forever
+  ];
+  # turn detected lockups into panics, so efi-pstore saves the kernel log
+  # (systemd-pstore archives it to /var/lib/systemd/pstore on the next boot)
+  boot.kernel.sysctl = {
+    "kernel.softlockup_panic" = 1;
+    "kernel.hardlockup_panic" = 1;
+  };
   boot.extraModulePackages = [ ];
 
   fileSystems."/" = {
