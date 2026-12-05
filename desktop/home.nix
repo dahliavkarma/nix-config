@@ -19,7 +19,6 @@
     mpv
     musescore
     nextcloud-client
-    obsidian
     pinta
     # siyuan
     tor-browser

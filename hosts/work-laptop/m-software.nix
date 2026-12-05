@@ -1,7 +1,7 @@
 {
   pkgs,
   ...
-}: 
+}:
 {
   environment.systemPackages = with pkgs; [
     localsend
@@ -12,9 +12,9 @@
     enable = true;
     greedyCasks = true;
     onActivation.cleanup = "uninstall";
-#    brews = [
-#      "mpv"
-#    ];
+    #    brews = [
+    #      "mpv"
+    #    ];
     casks = [
       "iina"
       "karabiner-elements"
@@ -23,9 +23,7 @@
       "mullvad-vpn"
       "nextcloud"
       "raycast"
-      "obsidian"
       "tailscale-app"
-      "ungoogled-chromium"
       "zotero"
     ];
   };
