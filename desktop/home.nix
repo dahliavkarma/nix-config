@@ -10,6 +10,7 @@
   ];
   home.packages = with pkgs; [
     anki
+    calibre # has useful plugins, do not uninstall
     discord
     ffmpeg
     gimp
