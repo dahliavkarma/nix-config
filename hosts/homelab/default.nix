@@ -14,6 +14,9 @@
   ];
   programs.starship.presets = [ "no-nerd-font" ];
 
+  # server on Wi-Fi: power save caused 2–100ms latency jitter
+  networking.networkmanager.wifi.powersave = false;
+
   security.sudo.extraConfig = ''
     Defaults timestamp_timeout=-1
   '';
