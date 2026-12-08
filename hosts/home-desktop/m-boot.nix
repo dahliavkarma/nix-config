@@ -1,4 +1,5 @@
 {
+  pkgs,
   ...
 }:
 {
@@ -55,6 +56,19 @@
 
   services.fstrim.enable = true;
   services.smartd.enable = true;
+
+  # Before suspend, the kernel only sends STANDBY IMMEDIATE to disks that report
+  # "active"; the 16 TB Seagate often reports an EPC idle state instead, so S3 cut
+  # its power with the heads loaded (emergency retracts, SMART 192 = 8 of 14
+  # power cycles on 2026-12-08). Park and spin down spinning SATA disks ourselves.
+  powerManagement.powerDownCommands = ''
+    sync
+    for dev in /sys/block/sd*; do
+      [ "$(cat "$dev/queue/rotational")" = 1 ] || continue
+      case "$(readlink -f "$dev")" in */ata[0-9]*/*) ;; *) continue ;; esac
+      ${pkgs.hdparm}/bin/hdparm -y "/dev/$(basename "$dev")" || true
+    done
+  '';
 
   swapDevices = [
     { device = "/dev/disk/by-uuid/02403e27-122d-46e0-b507-eca920abec5e"; }
