@@ -2,6 +2,16 @@
   pkgs,
   ...
 }:
+let
+  # AMD chipset USB controller that carries the AX200 Bluetooth (usb 1-7). Matched by
+  # PCI ID because its address has moved (01:00.0 until Nov 2026, 02:00.0 since).
+  forChipsetXhci = body: ''
+    for dev in /sys/bus/pci/devices/*; do
+      [ "$(cat "$dev/vendor"):$(cat "$dev/device")" = 0x1022:0x43bc ] || continue
+      ${body}
+    done
+  '';
+in
 {
 
   boot.initrd.availableKernelModules = [
@@ -68,6 +78,17 @@
       case "$(readlink -f "$dev")" in */ata[0-9]*/*) ;; *) continue ;; esac
       ${pkgs.hdparm}/bin/hdparm -y "/dev/$(basename "$dev")" || true
     done
+  ''
+  # That controller fails to restore its state on every S3 resume ("xHC error in resume,
+  # USBSTS 0x401, Reinit"), so the AX200 Bluetooth has to reload its firmware in the
+  # middle of a messy reinit. On 2026-12-12 the upload timed out and left the chip dead
+  # until the next power cycle. Detach the controller before sleep and probe it fresh
+  # after resume, like at boot. (USB wake on this bus was already disabled.)
+  + forChipsetXhci ''
+    if [ -e "$dev/driver" ]; then echo "$(basename "$dev")" > "$dev/driver/unbind" || true; fi
+  '';
+  powerManagement.resumeCommands = forChipsetXhci ''
+    if [ ! -e "$dev/driver" ]; then echo "$(basename "$dev")" > /sys/bus/pci/drivers/xhci_hcd/bind || true; fi
   '';
 
   swapDevices = [
