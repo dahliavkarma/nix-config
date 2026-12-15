@@ -5,6 +5,7 @@
   imports = [
     ../../common
     ../../desktop
+    ./m-backup.nix # daily restic backup of home to the HDD
     ./m-boot.nix
     ./m-de-components.nix
     ./m-de-hyprland.nix
