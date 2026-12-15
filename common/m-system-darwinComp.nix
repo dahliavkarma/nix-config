@@ -1,4 +1,5 @@
 {
+  lib,
   pkgs,
   stateVersion,
   system,
@@ -25,7 +26,7 @@
     "flakes"
   ];
   nix.gc = {
-    automatic = true;
+    automatic = lib.mkDefault true; # default for every host; a host can switch it off with a plain `= false`
     options = "--delete-older-than 14d";
   };
   nixpkgs.config.allowUnfree = true;

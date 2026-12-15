@@ -12,6 +12,7 @@
     ./mh-dev.nix
     ./m-gaming.nix
     ./m-guitar.nix
+    ./m-nix-gc.nix # space-based gc + monthly pruning of old generations
     ./m-remap.nix
   ];
   environment.sessionVariables.MU_QT_QPA_PLATFORM = "wayland"; # for musescore to run in Wayland with native HiDPI support;
