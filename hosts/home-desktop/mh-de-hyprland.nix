@@ -131,6 +131,11 @@ in
           float = true;
         }
         {
+          # Bejeweled 3 (Steam, via Proton)
+          match.class = "steam_app_78000";
+          float = true;
+        }
+        {
           match.title = "Guitarix:gx_head";
           size = [
             611
