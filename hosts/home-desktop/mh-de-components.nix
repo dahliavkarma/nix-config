@@ -14,7 +14,6 @@
     libreoffice
     losslesscut-bin
     peazip
-    scantailor-advanced
     # zotero
 
     dunst
