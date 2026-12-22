@@ -13,6 +13,9 @@
     ./m-webdav.nix
   ];
   programs.starship.presets = [ "no-nerd-font" ];
+  # first directory listing after login comes from a cold cache and can exceed
+  # the default 30 ms, which truncates the scan and warns once per shell session
+  programs.starship.settings.scan_timeout = 100;
 
   # server on Wi-Fi: power save caused 2–100ms latency jitter
   networking.networkmanager.wifi.powersave = false;
