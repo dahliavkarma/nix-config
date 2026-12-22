@@ -29,7 +29,9 @@ in
     # default mask 0xfff7bfff minus PP_GFXOFF_MASK (0x8000) keeps the GPU out of GFXOFF
     "amdgpu.ppfeaturemask=0xfff73fff"
     "panic=10" # reboot 10 s after a panic instead of hanging forever
-    "usbhid.mousepoll=2" # fix stutter in some games 
+    "usbhid.mousepoll=2" # fix stutter in some games
+    # compressed swap cache in RAM in front of the swapfile (kernel default compressor is zstd)
+    "zswap.enabled=1"
   ];
   # turn detected lockups into panics, so efi-pstore saves the kernel log
   # (systemd-pstore archives it to /var/lib/systemd/pstore on the next boot)
@@ -92,8 +94,14 @@ in
     if [ ! -e "$dev/driver" ]; then echo "$(basename "$dev")" > /sys/bus/pci/drivers/xhci_hcd/bind || true; fi
   '';
 
+  # swapfile on the NVMe (/games) instead of lvm-swap on the BX500 SATA SSD (since 2026-12-23).
+  # nofail: like /games itself, don't hold up boot if the NVMe is missing.
   swapDevices = [
-    { device = "/dev/disk/by-uuid/02403e27-122d-46e0-b507-eca920abec5e"; }
+    {
+      device = "/games/swapfile";
+      size = 32 * 1024; # MiB
+      options = [ "defaults" "nofail" ];
+    }
   ];
 
   security.tpm2.enable = false;
