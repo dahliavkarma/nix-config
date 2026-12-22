@@ -8,7 +8,7 @@
   pry it from my cold dead hands.
   - Yes, "username" is visibly longer than "user". No, I don't care.
 - Server (hosts/homelab) runs caddy-tailscale + Nextcloud AIO (w/ docker) +
-  immich.
+  immich + Open WebUI (w/ docker).
   - (Getting caddy-tailscale running on
     NixOS)[https://drafts.msfjarvis.dev/posts/creating-private-services-on-nixos-using-tailscale-and-caddy/]
   - (Getting Nextcloud AIO running on NixOS with
