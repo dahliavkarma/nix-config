@@ -20,6 +20,11 @@
     # email = "dahliavkarma@gmail.com";
     environmentFile = config.sops.secrets."server/tailscale/authkey".path;
   };
+  # exit node for the tailnet
+  services.tailscale = {
+    useRoutingFeatures = "server"; # IPv4 + IPv6 forwarding
+    extraSetFlags = [ "--advertise-exit-node" ];
+  };
   # services.cloudflared = {
   #   enable = true;
   #   tunnels = {
