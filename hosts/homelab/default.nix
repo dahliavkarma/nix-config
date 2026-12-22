@@ -4,6 +4,7 @@
 {
   imports = [
     ../../common
+    ./m-ai.nix
     ./m-boot.nix
     ./m-container.nix
     ./m-lute.nix
