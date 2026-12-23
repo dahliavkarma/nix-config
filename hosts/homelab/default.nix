@@ -8,7 +8,7 @@
     ./m-boot.nix
     ./m-container.nix
     ./m-lute.nix
-    # ./m-offsite.nix # needs a Storage Box first; steps in common/m-offsite.nix
+    # ./m-offsite.nix
     ./m-photos.nix
     ./m-server.nix
     # ./m-v2ray.nix

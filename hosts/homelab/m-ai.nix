@@ -6,12 +6,6 @@
   # artifacts stay here, in /var/lib/open-webui. The Docker image is used instead of
   # services.open-webui because its license keeps that package out of cache.nixos.org, so every
   # update would compile it on this machine.
-  #
-  # First start:
-  #   1. Open https://ai.silverside-chimera.ts.net and sign up. The first account is the admin,
-  #      and sign-up closes after it.
-  #   2. Admin Panel > Settings > Connections: add the provider's URL and API key. They are kept in
-  #      the database, which overrides environment variables, so a key set here would go stale.
   virtualisation.oci-containers.containers."open-webui" = {
     image = "ghcr.io/open-webui/open-webui:v0.13.4";
     ports = [ "127.0.0.1:3000:8080" ];
