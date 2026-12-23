@@ -10,6 +10,9 @@
     image = "ghcr.io/open-webui/open-webui:v0.13.4";
     ports = [ "127.0.0.1:3000:8080" ];
     volumes = [ "/var/lib/open-webui:/app/backend/data" ];
+    # It keeps up to 512 database connections, at two open files each. That fills Docker's default
+    # limit of 1024, and then it drops requests without logging anything.
+    extraOptions = [ "--ulimit=nofile=65536:65536" ];
     environment = {
       WEBUI_URL = "https://ai.silverside-chimera.ts.net";
       # by default this lives outside the volume, and every restart would log all devices out
