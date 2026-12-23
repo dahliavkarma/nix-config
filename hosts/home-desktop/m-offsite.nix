@@ -12,10 +12,14 @@ in
   # AWS_ACCESS_KEY_ID=… and AWS_SECRET_ACCESS_KEY=…
   sops.secrets."restic-offsite-b2-key".sopsFile = ./secrets.yaml;
 
-  # the same files as the local backup, sent off-site
+  # the same files as the local backup, plus the folders on the HDD worth keeping
   services.restic.backups.offsite = {
+    paths = local.paths ++ [
+      # ~/Documents and ~/Library link to these; restic saves a link itself, not what it points to
+      "/data/Documents"
+      "/data/Library"
+    ];
     inherit (local)
-      paths
       exclude
       extraBackupArgs
       inhibitsSleep
@@ -30,4 +34,7 @@ in
   };
   # after a boot or resume both backups can be due at once; do the local one first
   systemd.services.restic-backups-offsite.after = [ "restic-backups-home.service" ];
+  # Don't run without the HDD: restic skips missing paths without an error, and those snapshots
+  # would slowly replace the ones that still have the HDD's files.
+  systemd.services.restic-backups-offsite.unitConfig.RequiresMountsFor = [ "/data" ];
 }
