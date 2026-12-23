@@ -32,6 +32,8 @@ in
     "usbhid.mousepoll=2" # fix stutter in some games
     # compressed swap cache in RAM in front of the swapfile (kernel default compressor is zstd)
     "zswap.enabled=1"
+    # write cold pages out to the swapfile under memory pressure, instead of only once the pool is full
+    "zswap.shrinker_enabled=1"
   ];
   # turn detected lockups into panics, so efi-pstore saves the kernel log
   # (systemd-pstore archives it to /var/lib/systemd/pstore on the next boot)
