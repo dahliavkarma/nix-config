@@ -11,13 +11,6 @@ in
   # restic before upload. Each host has its own repo and password, and imports this file from its
   # own m-offsite.nix, which says what to back up.
   #
-  # Setup:
-  #   1. Create a Storage Box at Hetzner. Enable "SSH support" and "External reachability", and add
-  #      both hosts' SSH host keys (public halves are in m-network.nix).
-  #   2. Set storageBox above.
-  #   3. Add each host's repo password with sops; the names are in the hosts' m-offsite.nix.
-  #   4. Uncomment ./m-offsite.nix in the hosts' default.nix and rebuild.
-  #
   # Use: `sudo restic-offsite snapshots`, `sudo restic-offsite restore latest --target /some/dir`
   assertions = [
     {
