@@ -26,6 +26,9 @@ in
       "${home}/.cache" # app caches, rebuilt on demand
       "${home}/.local/share/Steam" # Steam client and its default library (~107 GB of games)
       "${home}/.local/share/Trash" # trash
+      # Mount point for network drives and phones, which not even root may read. Without this, restic
+      # reports an error, and the job stops before it removes old snapshots.
+      "${home}/.gvfs"
       # build output and dependency caches
       "node_modules"
       ".next"
