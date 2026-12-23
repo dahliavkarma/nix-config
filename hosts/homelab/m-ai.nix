@@ -15,11 +15,6 @@
       # by default this lives outside the volume, and every restart would log all devices out
       WEBUI_SECRET_KEY_FILE = "/app/backend/data/.webui_secret_key";
       ENABLE_OLLAMA_API = "False"; # no local models
-      # Voice input, transcribed on this machine; the language is detected. If it's too slow, go
-      # down to "base"; if it mishears, go up to "medium". Read on the first start only; later,
-      # change the model in Admin Panel > Settings > Audio.
-      WHISPER_MODEL = "small";
-      WHISPER_MULTILINGUAL = "True"; # allow switching languages within one recording
     };
   };
 
