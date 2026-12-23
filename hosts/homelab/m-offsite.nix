@@ -8,11 +8,13 @@
   imports = [ ../../common/m-offsite.nix ];
 
   sops.secrets."server/restic/offsite-password" = { };
+  sops.secrets."server/restic/offsite-b2-key" = { }; # AWS_ACCESS_KEY_ID=… and AWS_SECRET_ACCESS_KEY=…
 
   # Nextcloud is not in here: its database can't be copied safely while it runs. Turn on the backup
   # in its admin panel, then add that backup's directory to paths.
   services.restic.backups.offsite = {
     passwordFile = config.sops.secrets."server/restic/offsite-password".path;
+    environmentFile = config.sops.secrets."server/restic/offsite-b2-key".path;
     paths = [
       "/var/lib/immich" # includes the database dumps Immich makes every night
       "/var/lib/open-webui"
