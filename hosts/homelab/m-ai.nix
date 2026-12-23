@@ -7,7 +7,9 @@
   # services.open-webui because its license keeps that package out of cache.nixos.org, so every
   # update would compile it on this machine.
   virtualisation.oci-containers.containers."open-webui" = {
-    image = "ghcr.io/open-webui/open-webui:v0.13.4";
+    # From 0.14.2, the Conduit app is logged out every 15 minutes, until it supports the new sign-in.
+    # Upgrades change the database for good: copy /var/lib/open-webui first.
+    image = "ghcr.io/open-webui/open-webui:v0.14.1";
     ports = [ "127.0.0.1:3000:8080" ];
     volumes = [ "/var/lib/open-webui:/app/backend/data" ];
     # It keeps up to 512 database connections, at two open files each. That fills Docker's default
