@@ -21,6 +21,7 @@
     musescore
     nextcloud-client
     pinta
+    python3
     # siyuan
     tor-browser
     vscodium # remember to install Nix IDE and Catppuccin Icons
