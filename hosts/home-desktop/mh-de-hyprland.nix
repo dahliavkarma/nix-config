@@ -19,8 +19,22 @@ let
   screenshot = "${pkgs.grim}/bin/grim -t png -g \"$(${pkgs.slurp}/bin/slurp -w 0)\" - | wl-copy";
   editScreenshot = "${pkgs.wl-clipboard-rs}/bin/wl-paste | ${pkgs.swappy}/bin/swappy -f -";
   clipboardHist = "${pkgs.copyq}/bin/copyq show";
+  # with a lua config, hyprctl takes lua too; anything but "on" and "off" would toggle the screen
+  setScreen = state: "${pkgs.hyprland}/bin/hyprctl dispatch 'hl.dsp.dpms({ action = \"${state}\" })'";
 in
 {
+  # turn the screen off when idle, without locking or suspending
+  services.hypridle = {
+    enable = true;
+    settings.listener = [
+      {
+        timeout = 15 * 60; # seconds
+        on-timeout = setScreen "off";
+        on-resume = setScreen "on";
+      }
+    ];
+  };
+
   wayland.windowManager.hyprland = {
     enable = true;
     configType = "lua";
