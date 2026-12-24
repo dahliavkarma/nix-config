@@ -4,6 +4,9 @@
 }:
 let
   local = config.services.restic.backups.home; # see m-backup.nix
+  # KiB/s, about half the upload speed (34 Mbit/s in Dec 2026). A missed backup runs right after
+  # boot or resume, and without a limit it would slow down everything else on the connection.
+  uploadLimit = "--limit-upload 2048";
 in
 {
   imports = [ ../../common/m-offsite.nix ];
@@ -21,10 +24,11 @@ in
     ];
     inherit (local)
       exclude
-      extraBackupArgs
       inhibitsSleep
       progressFps
       ;
+    extraBackupArgs = local.extraBackupArgs ++ [ uploadLimit ];
+    pruneOpts = [ uploadLimit ]; # added to the ones in common/m-offsite.nix; pruning uploads too
     passwordFile = config.sops.secrets."restic-offsite-password".path;
     environmentFile = config.sops.secrets."restic-offsite-b2-key".path;
     timerConfig = {
