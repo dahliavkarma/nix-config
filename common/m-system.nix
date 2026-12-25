@@ -25,6 +25,7 @@
     enable = true;
     autosuggestions.enable = true;
     enableCompletion = true;
+    enableGlobalCompInit = false; # home-manager runs compinit; twice rebuilds the cache every start
     syntaxHighlighting.enable = true;
     setOptions = [
       "EXTENDED_HISTORY"
