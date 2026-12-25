@@ -81,4 +81,8 @@
   swapDevices = [
     { device = "/dev/disk/by-uuid/8668b273-5af8-4783-bee4-a6467063afc1"; }
   ];
+  # Swap to compressed RAM first, and to the disk above only once that is full. The disk is a slow
+  # hard drive: with 1.3 GB of Open WebUI swapped out to it, waiting for that disk froze the app for
+  # minutes, and open pages lost their connection.
+  zramSwap.enable = true;
 }
