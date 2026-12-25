@@ -40,6 +40,9 @@ in
   boot.kernel.sysctl = {
     "kernel.softlockup_panic" = 1;
     "kernel.hardlockup_panic" = 1;
+    # 2026-12-25: journald stalled and took input/display with it, while the kernel kept running.
+    # A task stuck in D state for hung_task_timeout_secs (120 s) now panics, so pstore keeps its stack.
+    "kernel.hung_task_panic" = 1;
   };
   boot.extraModulePackages = [ ];
 
