@@ -1,5 +1,6 @@
 {
   inputs,
+  lib,
   username,
   pkgs,
   ...
@@ -42,8 +43,8 @@
 
   # auto system tasks
   nix = {
-    settings.auto-optimise-store = true;
-    gc.dates = "daily";
+    settings.auto-optimise-store = lib.mkDefault true;
+    gc.dates = lib.mkDefault "daily";
   };
   # system = {
   #   autoUpgrade = {

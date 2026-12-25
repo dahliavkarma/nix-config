@@ -1,4 +1,5 @@
 {
+  username,
   ...
 }:
 {
@@ -18,6 +19,10 @@
   # first directory listing after login comes from a cold cache and can exceed
   # the default 30 ms, which truncates the scan and warns once per shell session
   programs.starship.settings.scan_timeout = 100;
+
+  nix.settings.trusted-users = [ username ];
+  nix.settings.auto-optimise-store = false;
+  nix.gc.dates = "weekly";
 
   # server on Wi-Fi: power save caused 2–100ms latency jitter
   networking.networkmanager.wifi.powersave = false;
