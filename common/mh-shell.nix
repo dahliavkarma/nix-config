@@ -105,6 +105,13 @@
 
   programs.claude-code = {
     enable = true;
+    # bun (bundled in claude) prints runtime warnings such as "ExperimentalWarning:
+    # The zlib ZIP archive API ..." straight onto the TUI, which garbles the screen
+    package = pkgs.claude-code.overrideAttrs (old: {
+      postInstall = (old.postInstall or "") + ''
+        wrapProgram $out/bin/claude --set-default NODE_NO_WARNINGS 1
+      '';
+    });
   };
 
   home.packages = with pkgs; [
