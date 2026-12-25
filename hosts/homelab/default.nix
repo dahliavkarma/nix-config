@@ -1,5 +1,4 @@
 {
-  lib,
   username,
   ...
 }:
@@ -22,8 +21,8 @@
   programs.starship.settings.scan_timeout = 100;
 
   nix.settings.trusted-users = [ username ];
-  nix.settings.auto-optimise-store = lib.mkForce false;
-  nix.gc.dates = lib.mkForce "weekly";
+  nix.settings.auto-optimise-store = false;
+  nix.gc.dates = "weekly";
 
   # server on Wi-Fi: power save caused 2–100ms latency jitter
   networking.networkmanager.wifi.powersave = false;
