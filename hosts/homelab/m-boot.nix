@@ -81,4 +81,5 @@
   swapDevices = [
     { device = "/dev/disk/by-uuid/8668b273-5af8-4783-bee4-a6467063afc1"; }
   ];
+  zramSwap.enable = true;
 }
